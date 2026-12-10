@@ -6,7 +6,7 @@ RUN npm ci --omit=dev \
     && test ! -d node_modules/cors-anywhere/node_modules/http-proxy \
     && node -e "const pkg = require('./package.json'); const ca = require('./node_modules/cors-anywhere/package.json'); if (ca.version !== pkg.dependencies['cors-anywhere']) throw new Error('cors-anywhere version mismatch: ' + ca.version);"
 
-FROM gcr.io/distroless/nodejs26-debian13:latest@sha256:f85ef9442fcc1358b379e2dd37e1514e08f02cf3df92bb3f87be946c05507b0b
+FROM gcr.io/distroless/nodejs26-debian13:latest@sha256:a307edfda334371b461bf80568737212ebe54ce19db8d52a258b97b89d9350ed
 WORKDIR /app
 COPY --from=build-env /app/node_modules /app/node_modules
 EXPOSE 8080
