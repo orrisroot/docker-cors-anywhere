@@ -1,5 +1,5 @@
 # Keep the Node.js major version in sync with the distroless runtime image below.
-FROM docker.io/library/node:26-trixie@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build-env
+FROM docker.io/library/node:26-trixie@sha256:f7efbd697621b9f37c18767f5e02f116b2301818fb967b56ee7c049fa5d64be4 AS build-env
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev \
